@@ -6,12 +6,11 @@
   <title>Express Notify</title>
   <meta name="description" content="Recevez vos notifications en temps réel avec Express Notify." />
   <meta name="theme-color" content="#0A0A0F" />
-
-  <!-- PWA manifest -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Express Notify" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icon-192.png" />
-
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -20,14 +19,14 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg:       #0A0A0F;
-      --surface:  #13131C;
-      --border:   #1E1E2E;
-      --violet:   #7C3AED;
-      --blue:     #2563EB;
-      --white:    #FFFFFF;
-      --muted:    #A0A0B0;
-      --grad: linear-gradient(135deg, #7C3AED, #2563EB);
+      --bg:      #0A0A0F;
+      --surface: #13131C;
+      --border:  #1E1E2E;
+      --violet:  #7C3AED;
+      --blue:    #2563EB;
+      --white:   #FFFFFF;
+      --muted:   #A0A0B0;
+      --grad:    linear-gradient(135deg, #7C3AED, #2563EB);
     }
 
     html, body {
@@ -38,7 +37,6 @@
       overflow-x: hidden;
     }
 
-    /* ── Noise overlay ── */
     body::before {
       content: '';
       position: fixed; inset: 0;
@@ -46,7 +44,6 @@
       pointer-events: none; z-index: 0;
     }
 
-    /* ── Layout ── */
     .page {
       position: relative; z-index: 1;
       min-height: 100vh;
@@ -56,170 +53,98 @@
       text-align: center;
     }
 
-    /* ── Orb ── */
+    /* Orb */
     .orb-wrap {
       position: relative;
       width: 120px; height: 120px;
       margin-bottom: 2.5rem;
     }
     .orb-halo {
-      position: absolute; inset: -18px;
-      border-radius: 50%;
+      position: absolute; inset: -18px; border-radius: 50%;
       background: radial-gradient(circle, rgba(124,58,237,.35) 0%, transparent 70%);
       animation: pulse 3s ease-in-out infinite;
     }
     .orb-halo2 {
-      position: absolute; inset: -36px;
-      border-radius: 50%;
+      position: absolute; inset: -36px; border-radius: 50%;
       background: radial-gradient(circle, rgba(37,99,235,.18) 0%, transparent 65%);
       animation: pulse 3s ease-in-out infinite 1s;
     }
     .orb {
-      position: relative;
-      width: 100%; height: 100%;
-      border-radius: 50%;
-      background: var(--grad);
+      position: relative; width: 100%; height: 100%;
+      border-radius: 50%; background: var(--grad);
       display: flex; align-items: center; justify-content: center;
       box-shadow: 0 0 40px rgba(124,58,237,.6), 0 0 80px rgba(37,99,235,.3);
-    }
-    .orb svg { width: 52px; height: 52px; }
-
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50%       { transform: scale(1.12); opacity: .7; }
-    }
-
-    /* ── Typography ── */
-    .eyebrow {
-      font-family: 'Syne', sans-serif;
-      font-size: .72rem;
-      font-weight: 600;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-      color: var(--violet);
-      margin-bottom: 1rem;
-    }
-
-    h1 {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(2rem, 6vw, 3.4rem);
-      font-weight: 800;
-      line-height: 1.1;
-      margin-bottom: 1.2rem;
-      background: linear-gradient(135deg, #fff 40%, #a78bfa);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .sub {
-      font-size: clamp(.95rem, 2.5vw, 1.1rem);
-      font-weight: 300;
-      color: var(--muted);
-      max-width: 480px;
-      line-height: 1.7;
-      margin-bottom: 2.8rem;
-    }
-
-    /* ── Card ── */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 2.4rem 2rem;
-      max-width: 420px;
-      width: 100%;
-      backdrop-filter: blur(12px);
-      position: relative;
       overflow: hidden;
     }
-    .card::before {
-      content: '';
-      position: absolute; top: 0; left: 0; right: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(124,58,237,.6), transparent);
+    .orb img { width: 72px; height: 72px; object-fit: contain; }
+    @keyframes pulse {
+      0%,100% { transform: scale(1); opacity: 1; }
+      50%      { transform: scale(1.12); opacity: .7; }
     }
 
+    /* Typography */
+    .eyebrow {
+      font-family: 'Syne', sans-serif; font-size: .72rem; font-weight: 600;
+      letter-spacing: .2em; text-transform: uppercase;
+      color: var(--violet); margin-bottom: 1rem;
+    }
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 6vw, 3.4rem); font-weight: 800; line-height: 1.1;
+      margin-bottom: 1.2rem;
+      background: linear-gradient(135deg, #fff 40%, #a78bfa);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .sub {
+      font-size: clamp(.95rem, 2.5vw, 1.1rem); font-weight: 300;
+      color: var(--muted); max-width: 480px; line-height: 1.7; margin-bottom: 2.8rem;
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 2.4rem 2rem;
+      max-width: 420px; width: 100%;
+      position: relative; overflow: hidden;
+    }
+    .card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(124,58,237,.6), transparent);
+    }
     .card-icon {
-      width: 48px; height: 48px;
-      border-radius: 12px;
-      background: rgba(124,58,237,.15);
-      border: 1px solid rgba(124,58,237,.3);
+      width: 48px; height: 48px; border-radius: 12px;
+      background: rgba(124,58,237,.15); border: 1px solid rgba(124,58,237,.3);
       display: flex; align-items: center; justify-content: center;
       margin: 0 auto 1rem;
     }
+    .card h2 { font-family: 'Syne', sans-serif; font-size: 1.15rem; font-weight: 700; margin-bottom: .5rem; }
+    .card p  { font-size: .88rem; color: var(--muted); line-height: 1.6; margin-bottom: 1.6rem; }
 
-    .card h2 {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin-bottom: .5rem;
-    }
-    .card p {
-      font-size: .88rem;
-      color: var(--muted);
-      line-height: 1.6;
-      margin-bottom: 1.6rem;
-    }
-
-    /* ── Buttons ── */
+    /* Buttons */
     .btn {
-      display: inline-flex;
-      align-items: center; justify-content: center;
-      gap: .6rem;
-      width: 100%;
-      padding: .9rem 1.6rem;
-      border-radius: 12px;
-      font-family: 'Syne', sans-serif;
-      font-size: .95rem;
-      font-weight: 700;
-      cursor: pointer;
-      border: none;
-      transition: transform .18s, box-shadow .18s, opacity .18s;
+      display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+      width: 100%; padding: .9rem 1.6rem; border-radius: 12px;
+      font-family: 'Syne', sans-serif; font-size: .95rem; font-weight: 700;
+      cursor: pointer; border: none;
+      transition: transform .18s, box-shadow .18s;
       text-decoration: none;
     }
     .btn:active { transform: scale(.97); }
-
-    .btn-primary {
-      background: var(--grad);
-      color: #fff;
-      box-shadow: 0 4px 24px rgba(124,58,237,.45);
-    }
+    .btn-primary { background: var(--grad); color: #fff; box-shadow: 0 4px 24px rgba(124,58,237,.45); }
     .btn-primary:hover { box-shadow: 0 6px 32px rgba(124,58,237,.65); transform: translateY(-2px); }
 
-    .btn-outline {
-      background: transparent;
-      color: var(--white);
-      border: 1.5px solid var(--border);
-    }
-    .btn-outline:hover { border-color: var(--violet); background: rgba(124,58,237,.07); }
+    /* States */
+    #state-landing { display: flex; flex-direction: column; align-items: center; }
+    #state-app     { display: none; }
 
-    /* ── States ── */
-    #state-landing  { display: flex; flex-direction: column; align-items: center; }
-    #state-app      { display: none; }
-
-    /* ── Features strip ── */
+    /* Features */
     .features {
-      display: flex; gap: 1.2rem;
-      margin-top: 2.4rem;
-      flex-wrap: wrap;
-      justify-content: center;
+      display: flex; gap: 1.2rem; margin-top: 2.4rem;
+      flex-wrap: wrap; justify-content: center;
     }
-    .feature {
-      display: flex; align-items: center; gap: .5rem;
-      font-size: .8rem;
-      color: var(--muted);
-    }
-    .feature svg { flex-shrink: 0; }
+    .feature { display: flex; align-items: center; gap: .5rem; font-size: .8rem; color: var(--muted); }
 
-    /* ── Footer ── */
-    footer {
-      margin-top: 3rem;
-      font-size: .75rem;
-      color: #404055;
-    }
-
-    /* ── Shimmer on install ── */
+    /* Shimmer */
     .shimmer {
       position: absolute; inset: 0; pointer-events: none;
       background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.06) 50%, transparent 60%);
@@ -228,9 +153,47 @@
     }
     @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 
+    /* ── iOS install modal ── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 100;
+      background: rgba(0,0,0,.75); backdrop-filter: blur(6px);
+      align-items: flex-end; justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: #1A1A28; border: 1px solid var(--border);
+      border-radius: 24px 24px 0 0; padding: 2rem 1.5rem 2.5rem;
+      width: 100%; max-width: 480px;
+      animation: slideUp .3s ease;
+    }
+    @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    .modal-close {
+      float: right; background: none; border: none;
+      color: var(--muted); font-size: 1.4rem; cursor: pointer; line-height: 1;
+    }
+    .modal h3 { font-family: 'Syne', sans-serif; font-size: 1.1rem; margin-bottom: 1.4rem; }
+    .ios-step {
+      display: flex; align-items: flex-start; gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+    .ios-num {
+      flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%;
+      background: var(--grad); display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif; font-size: .8rem; font-weight: 700;
+    }
+    .ios-step p { font-size: .88rem; color: var(--muted); line-height: 1.5; padding-top: 4px; }
+    .ios-step strong { color: var(--white); }
+    .ios-arrow {
+      text-align: center; margin-top: 1.4rem;
+      font-size: .78rem; color: var(--violet); letter-spacing: .05em;
+      animation: bounce 1.5s ease-in-out infinite;
+    }
+    @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+
+    footer { margin-top: 3rem; font-size: .75rem; color: #404055; }
+
     @media (prefers-reduced-motion: reduce) {
-      .orb-halo, .orb-halo2 { animation: none; }
-      .shimmer { animation: none; }
+      .orb-halo, .orb-halo2, .shimmer { animation: none; }
     }
   </style>
 </head>
@@ -238,43 +201,34 @@
 
 <main class="page">
 
-  <!-- ── LANDING STATE ── -->
+  <!-- LANDING -->
   <div id="state-landing">
-
     <div class="orb-wrap">
       <div class="orb-halo2"></div>
       <div class="orb-halo"></div>
       <div class="orb">
-        <!-- Bell icon -->
-        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-          <circle cx="19" cy="5" r="3" fill="#7C3AED" stroke="none"/>
-        </svg>
+        <img src="icon-192.png" alt="Express Notify" />
       </div>
     </div>
 
     <p class="eyebrow">Express Notify</p>
     <h1>Bienvenue.<br/>Restez connecté.</h1>
-    <p class="sub">Recevez vos notifications en temps réel, où que vous soyez. Téléchargez l'application pour commencer.</p>
+    <p class="sub">Recevez vos notifications en temps réel, où que vous soyez. Installez l'application pour commencer.</p>
 
     <div class="card">
       <div class="shimmer"></div>
       <div class="card-icon">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-          <polyline points="7 10 12 15 17 10"/>
-          <line x1="12" y1="15" x2="12" y2="3"/>
+          <polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
         </svg>
       </div>
       <h2>Installer l'application</h2>
       <p>Ajoutez Express Notify à votre écran d'accueil pour un accès rapide et une expérience native.</p>
-
       <button class="btn btn-primary" id="btn-install">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-          <polyline points="7 10 12 15 17 10"/>
-          <line x1="12" y1="15" x2="12" y2="3"/>
+          <polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
         </svg>
         Télécharger l'application
       </button>
@@ -294,21 +248,15 @@
         Hors ligne disponible
       </span>
     </div>
-
   </div>
 
-  <!-- ── APP STATE (après installation) ── -->
+  <!-- APP STATE -->
   <div id="state-app">
-
     <div class="orb-wrap">
       <div class="orb-halo2"></div>
       <div class="orb-halo"></div>
       <div class="orb">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-          <circle cx="19" cy="5" r="3" fill="#7C3AED" stroke="none"/>
-        </svg>
+        <img src="icon-192.png" alt="Express Notify" />
       </div>
     </div>
 
@@ -326,8 +274,7 @@
       </div>
       <h2>Tableau de bord</h2>
       <p>Ouvrez Express Notify pour consulter et gérer toutes vos notifications instantanément.</p>
-
-      <a href="https://mypush-iota.vercel.app" class="btn btn-primary" id="btn-open">
+      <a href="https://mypush-iota.vercel.app" class="btn btn-primary">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
           <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
@@ -335,25 +282,56 @@
         Accéder à Express Notify
       </a>
     </div>
-
   </div>
 
   <footer>© 2025 Express Notify · Tous droits réservés</footer>
-
 </main>
 
-<!-- Service Worker -->
+<!-- iOS guide modal -->
+<div class="modal-overlay" id="ios-modal">
+  <div class="modal">
+    <button class="modal-close" id="modal-close">✕</button>
+    <h3>Installer sur iPhone / iPad</h3>
+
+    <div class="ios-step">
+      <div class="ios-num">1</div>
+      <p>Appuyez sur le bouton <strong>Partager</strong> (carré avec flèche ↑) en bas de Safari.</p>
+    </div>
+    <div class="ios-step">
+      <div class="ios-num">2</div>
+      <p>Faites défiler et appuyez sur <strong>« Sur l'écran d'accueil »</strong>.</p>
+    </div>
+    <div class="ios-step">
+      <div class="ios-num">3</div>
+      <p>Appuyez sur <strong>« Ajouter »</strong> en haut à droite. L'app apparaît sur votre écran !</p>
+    </div>
+
+    <div class="ios-arrow">↓ Barre de navigation Safari</div>
+  </div>
+</div>
+
 <script>
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }
 
   const KEY = 'expressnotify_installed';
-  const landingEl = document.getElementById('state-landing');
-  const appEl     = document.getElementById('state-app');
+  const landingEl  = document.getElementById('state-landing');
+  const appEl      = document.getElementById('state-app');
   const btnInstall = document.getElementById('btn-install');
+  const iosModal   = document.getElementById('ios-modal');
+  const modalClose = document.getElementById('modal-close');
 
   let deferredPrompt = null;
+
+  /* ── Helpers ── */
+  function isIos() {
+    return /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+  }
+  function isInStandaloneMode() {
+    return window.matchMedia('(display-mode: standalone)').matches
+        || window.navigator.standalone === true;
+  }
 
   function showApp() {
     landingEl.style.display = 'none';
@@ -363,34 +341,47 @@
     localStorage.setItem(KEY, '1');
   }
 
-  // Already installed?
-  if (localStorage.getItem(KEY)) {
+  /* ── Already installed? ── */
+  if (localStorage.getItem(KEY) || isInStandaloneMode()) {
     showApp();
   }
 
-  // Capture install prompt
+  /* ── Capture Android/Chrome install prompt ── */
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredPrompt = e;
   });
 
-  // App installed event
+  /* ── Fires when Chrome/Android installs ── */
   window.addEventListener('appinstalled', () => {
     showApp();
   });
 
-  // Button click
+  /* ── Button click ── */
   btnInstall.addEventListener('click', async () => {
     if (deferredPrompt) {
+      // Android / Chrome → popup système natif
       deferredPrompt.prompt();
       const { outcome } = await deferredPrompt.userChoice;
       deferredPrompt = null;
       if (outcome === 'accepted') showApp();
+    } else if (isIos()) {
+      // iPhone / iPad → affiche le guide
+      iosModal.classList.add('open');
     } else {
-      // Fallback: show iOS/manual instructions
+      // Autre navigateur (Firefox, etc.) → on passe quand même
       showApp();
     }
   });
+
+  /* ── Fermer le modal iOS ── */
+  modalClose.addEventListener('click', () => iosModal.classList.remove('open'));
+  iosModal.addEventListener('click', (e) => {
+    if (e.target === iosModal) iosModal.classList.remove('open');
+  });
+
+  /* ── Si l'utilisateur revient en standalone (après install iOS) ── */
+  if (isInStandaloneMode()) showApp();
 </script>
 
 </body>
